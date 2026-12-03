@@ -1,1 +1,20 @@
-<app-child-card [title]="'First Title'" (selected)="onSelect($event)"> <p>Content Sent From Parent</p> </app-child-card>
+<div class="p-6 flex flex-col gap-4">
+  <p class="text-lg font-semibold text-gray-800">
+    Selected: <span class="text-blue-600">{{ selectedTitle() || 'None' }}</span>
+  </p>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <app-child-card [title]="'First Card'" (selected)="onSelect($event)">
+      <p>Content sent from parent to first card.</p>
+    </app-child-card>
+
+    <app-child-card [title]="'Second Card'" (selected)="onSelect($event)">
+      <p>Content sent from parent to second card.</p>
+    </app-child-card>
+
+    <app-child-card [title]="'Third Card'" (selected)="onSelect($event)">
+      <p>Content sent from parent to third card.</p>
+    </app-child-card>
+  </div>
+</div>
+<p>Selected: {{ selectedTitle() }}</p>

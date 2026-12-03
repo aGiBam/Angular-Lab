@@ -1,3 +1,8 @@
+<app-topic-lab
+ topicId="pipes"
+  title="Pipes"
+  question="إمتى أستخدم Pure Pipe في الشغل؟"
+  answer="لما عايز أحوّل قيمة للعرض بس من غير ما أغير الداتا الأصلية.">
 <input type="text" (input)="onSearch($event)" placeholder="Search..." class="border p-2 rounded">
 
 @for (item of filteredItems(); track item.id){
@@ -9,3 +14,4 @@
   <p>{{ item.date | date:'mediumDate' }}</p>
 </div>
 }
+</app-topic-lab>

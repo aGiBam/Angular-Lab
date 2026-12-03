@@ -1,9 +1,10 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
 import { TruncatePipe } from '../../Shared/pipes/truncate-pipe';
+import { TopicLab } from '../../Shared/topic-lab/topic-lab';
 
 @Component({
-  imports: [TruncatePipe, CurrencyPipe, DatePipe],
+  imports: [TruncatePipe, CurrencyPipe, DatePipe, TopicLab],
   selector: 'app-pipes',
   templateUrl: './pipes.html',
 })

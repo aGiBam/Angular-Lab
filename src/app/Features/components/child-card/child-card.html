@@ -1,4 +1,9 @@
-<p>child-card works!</p>
-{{ title() }}
-<ng-content select="[selector]"></ng-content>
-<button pButton (click)="selected.emit(title())">Select</button>
+<div class="border border-gray-200 rounded-xl p-5 shadow-sm bg-white flex flex-col justify-between gap-4 h-full">
+  <div class="flex flex-col gap-2">
+    <h3 class="text-lg font-bold text-gray-800">{{ title() }}</h3>
+    <div class="text-sm text-gray-600">
+      <ng-content />
+    </div>
+  </div>
+  <button pButton (click)="selected.emit(title())" label="Select" class="w-fit"></button>
+</div>
