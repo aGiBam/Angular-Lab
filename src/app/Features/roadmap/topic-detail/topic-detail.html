@@ -1,0 +1,133 @@
+<div class="max-w-4xl flex flex-col gap-6">
+  <div class="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-4">
+    <div>
+      <a routerLink="/" class="text-xs text-rose-400 hover:underline">← Back to Roadmap</a>
+      <h1 class="text-2xl font-bold text-white mt-1">{{ node()?.title || topicId() }}</h1>
+      @if (content(); as c) {
+        <p class="text-xs text-zinc-400 mt-1">{{ c.versionNote }}</p>
+      }
+    </div>
+
+    <div class="flex items-center gap-3">
+      <select
+        [value]="status()"
+        (change)="setStatus($any($event.target).value)"
+        class="bg-zinc-950 border border-zinc-700 text-zinc-200 text-xs rounded-lg px-3 py-2 focus:border-rose-500 focus:outline-none"
+      >
+        @for (s of statuses; track s.value) {
+          <option [value]="s.value">{{ s.label }}</option>
+        }
+      </select>
+
+      @if (node()?.route; as liveRoute) {
+        <a
+          [routerLink]="liveRoute"
+          class="px-3 py-2 text-xs font-semibold rounded-lg bg-rose-600 hover:bg-rose-500 text-white transition-colors"
+        >
+          Open Live Lab →
+        </a>
+      }
+    </div>
+  </div>
+
+  @if (content(); as c) {
+    <div class="lab-card border border-zinc-800 rounded-xl bg-zinc-950 overflow-hidden">
+      <button type="button" (click)="toggleSection('problem')" class="w-full text-left p-4 font-bold text-white flex justify-between cursor-pointer">
+        <span>1. The Problem — Why Does It Exist?</span>
+        <span class="text-rose-400">{{ openSection() === 'problem' ? '−' : '+' }}</span>
+      </button>
+      @if (openSection() === 'problem') {
+        <div class="px-4 pb-4 text-sm text-zinc-300 leading-relaxed">{{ c.problem }}</div>
+      }
+    </div>
+
+    <div class="lab-card border border-zinc-800 rounded-xl bg-zinc-950 overflow-hidden">
+      <button type="button" (click)="toggleSection('mental')" class="w-full text-left p-4 font-bold text-white flex justify-between cursor-pointer">
+        <span>2. Mental Model — How Should I Think About It?</span>
+        <span class="text-rose-400">{{ openSection() === 'mental' ? '−' : '+' }}</span>
+      </button>
+      @if (openSection() === 'mental') {
+        <div class="px-4 pb-4 text-sm text-zinc-300 leading-relaxed">{{ c.mentalModel }}</div>
+      }
+    </div>
+
+    <div class="lab-card border border-zinc-800 rounded-xl bg-zinc-950 overflow-hidden">
+      <button type="button" (click)="toggleSection('behind')" class="w-full text-left p-4 font-bold text-white flex justify-between cursor-pointer">
+        <span>3. Behind the Scenes — How Angular Works Internally</span>
+        <span class="text-rose-400">{{ openSection() === 'behind' ? '−' : '+' }}</span>
+      </button>
+      @if (openSection() === 'behind') {
+        <div class="px-4 pb-4 text-sm text-zinc-300 leading-relaxed">{{ c.behindTheScenes }}</div>
+      }
+    </div>
+
+    <div class="lab-card border border-zinc-800 rounded-xl bg-zinc-950 overflow-hidden">
+      <button type="button" (click)="toggleSection('apis')" class="w-full text-left p-4 font-bold text-white flex justify-between cursor-pointer">
+        <span>4. Core APIs &amp; Syntax</span>
+        <span class="text-rose-400">{{ openSection() === 'apis' ? '−' : '+' }}</span>
+      </button>
+      @if (openSection() === 'apis') {
+        <div class="px-4 pb-4 flex flex-col gap-3">
+          @for (api of c.coreApis; track api.name) {
+            <div class="p-3 rounded-lg bg-zinc-900 border border-zinc-800 flex flex-col gap-1">
+              <strong class="text-rose-400 text-sm">{{ api.name }}</strong>
+              <p class="text-xs text-zinc-300">{{ api.purpose }} — {{ api.whenToUse }}</p>
+              <pre class="text-xs bg-zinc-950 p-2 rounded border border-zinc-800 text-emerald-300 overflow-x-auto mt-1">{{ api.example }}</pre>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="lab-card border border-zinc-800 rounded-xl bg-zinc-950 overflow-hidden">
+      <button type="button" (click)="toggleSection('practice')" class="w-full text-left p-4 font-bold text-white flex justify-between cursor-pointer">
+        <span>5. Practical Scenario, Connections, Mistakes &amp; Practice</span>
+        <span class="text-rose-400">{{ openSection() === 'practice' ? '−' : '+' }}</span>
+      </button>
+      @if (openSection() === 'practice') {
+        <div class="px-4 pb-4 flex flex-col gap-4 text-sm text-zinc-300">
+          <div>
+            <strong class="text-white block mb-1">Practical Scenario:</strong>
+            <p class="text-zinc-400">{{ c.practicalScenario }}</p>
+          </div>
+          <div>
+            <strong class="text-white block mb-1">Connections:</strong>
+            <ul class="list-disc pl-5 text-zinc-400 text-xs flex flex-col gap-1">
+              @for (conn of c.connections; track conn) { <li>{{ conn }}</li> }
+            </ul>
+          </div>
+          <div>
+            <strong class="text-white block mb-1">Common Mistakes:</strong>
+            <ul class="list-disc pl-5 text-rose-300 text-xs flex flex-col gap-1">
+              @for (m of c.commonMistakes; track m) { <li>{{ m }}</li> }
+            </ul>
+          </div>
+          <div>
+            <strong class="text-white block mb-1">Trade-offs:</strong>
+            @for (t of c.tradeOffs; track t.comparison) {
+              <div class="p-2 rounded bg-zinc-900 border border-zinc-800 text-xs mb-1">
+                <span class="text-amber-400 font-semibold">{{ t.comparison }}:</span>
+                <span class="text-zinc-300"> {{ t.useA }} | {{ t.useB }}</span>
+              </div>
+            }
+          </div>
+          <div class="p-3 rounded-lg bg-zinc-900 border border-zinc-800 text-xs flex flex-col gap-1">
+            <strong class="text-emerald-400">Practice &amp; Validation:</strong>
+            <p>• Guided: {{ c.practice.guided }}</p>
+            <p>• Independent: {{ c.practice.independent }}</p>
+            <p>• Debug: {{ c.practice.debuggingChallenge }}</p>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-2">
+            @for (ref of c.references; track ref.url) {
+              <a [href]="ref.url" target="_blank" class="text-xs text-rose-400 hover:underline">{{ ref.label }} ↗</a>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="p-6 border border-zinc-800 rounded-xl bg-zinc-950 text-sm text-zinc-400">
+      المحتوى التفصيلي لهذا الموضوع جاهز للإضافة في <code class="text-rose-400">data/content/</code>.
+    </div>
+  }
+</div>

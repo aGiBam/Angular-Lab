@@ -46,6 +46,23 @@ body {
   outline-offset: 2px;
 }
 
+.p-tooltip {
+  max-width: 22rem;
+  z-index: 50;
+}
+
+.p-tooltip .p-tooltip-text {
+  background-color: #18181b;
+  color: #f4f4f5;
+  border: 1px solid #3f3f46;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  white-space: pre-line;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
+}
+
 @media (max-width: 768px) {
   .app-shell {
     grid-template-columns: 1fr !important;
@@ -57,4 +74,17 @@ body {
     grid-column: span 1 / span 1 !important;
     height: auto !important;
   }
+}
+
+.p-tooltip .p-tooltip-text {
+  background-color: #18181b;
+  color: #f4f4f5;
+  border: 1px solid #3f3f46;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  max-width: 22rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  white-space: pre-line;
 }

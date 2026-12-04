@@ -4,7 +4,7 @@
       Angular <span class="text-rose-500">Roadmap</span>
     </h1>
     <p class="text-sm text-zinc-400 mt-1">
-      Hover on any card for details &amp; examples — click to open the live lab
+      Hover on any card for a quick summary — click to open the Deep Learning View
     </p>
   </div>
 
@@ -12,22 +12,18 @@
     <div class="w-full flex flex-col items-center">
       <!-- Main Node Card -->
       <a
-        [routerLink]="node.route"
+        [routerLink]="['/roadmap', node.id]"
         [pTooltip]="node.tooltip"
         tooltipPosition="right"
-        class="w-72 p-4 rounded-xl border-2 border-rose-600/80 bg-zinc-950 hover:bg-rose-950/30 hover:border-rose-500 transition-all text-center shadow-lg cursor-pointer"
+        class="w-80 p-4 rounded-xl border-2 border-rose-600/80 bg-zinc-950 hover:bg-rose-950/30 hover:border-rose-500 transition-all text-center shadow-lg cursor-pointer"
       >
-        <div class="flex items-center justify-center gap-2">
+        <div class="flex items-center justify-center gap-2 flex-wrap">
           <span class="text-lg font-bold text-white">{{ node.title }}</span>
-          <span
-            class="text-[10px] px-2 py-0.5 rounded-full font-semibold uppercase"
-            [class]="
-              node.status === 'done'
-                ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                : 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
-            "
-          >
-            {{ node.status === 'done' ? 'Done' : 'Next' }}
+          <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold uppercase bg-zinc-800 text-zinc-300">
+            {{ node.level }}
+          </span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold uppercase bg-rose-500/15 text-rose-300 border border-rose-500/30">
+            {{ getStatus(node.id) }}
           </span>
         </div>
       </a>
@@ -35,7 +31,7 @@
       <!-- Connector + Sub-topic Chips -->
       <div class="w-0.5 h-4 bg-zinc-700"></div>
       <div class="flex flex-wrap justify-center gap-2 px-4 py-3 rounded-xl border border-zinc-800 bg-zinc-950/60">
-        @for (child of node.children; track child.label) {
+        @for (child of node.children; track child.id) {
           <span
             [pTooltip]="child.tip"
             tooltipPosition="top"

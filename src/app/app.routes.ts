@@ -4,6 +4,16 @@ import { routingLabResolver } from './Features/routing-lab/routing-lab.resolver'
 
 export const routes: Routes = [
   { path: '', loadComponent: () => import('./Features/roadmap/roadmap').then((c) => c.Roadmap) },
+  {
+    path: 'roadmap/:topicId',
+    loadComponent: () =>
+      import('./Features/roadmap/topic-detail/topic-detail').then((c) => c.TopicDetail),
+  },
+  {
+    path: 'learn/:topicId',
+    loadComponent: () =>
+      import('./Features/roadmap/topic-detail/topic-detail').then((c) => c.TopicDetail),
+  },
   { path: 'pipes', loadComponent: () => import('./Features/pipes/pipes').then((c) => c.Pipes) },
   {
     path: 'directives',
