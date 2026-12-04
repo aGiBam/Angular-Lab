@@ -1,0 +1,54 @@
+<div class="max-w-4xl mx-auto flex flex-col items-center gap-2 py-4">
+  <div class="text-center mb-6">
+    <h1 class="text-3xl font-bold text-white">
+      Angular <span class="text-rose-500">Roadmap</span>
+    </h1>
+    <p class="text-sm text-zinc-400 mt-1">
+      Hover on any card for details &amp; examples — click to open the live lab
+    </p>
+  </div>
+
+  @for (node of nodes; track node.id; let last = $last) {
+    <div class="w-full flex flex-col items-center">
+      <!-- Main Node Card -->
+      <a
+        [routerLink]="node.route"
+        [pTooltip]="node.tooltip"
+        tooltipPosition="right"
+        class="w-72 p-4 rounded-xl border-2 border-rose-600/80 bg-zinc-950 hover:bg-rose-950/30 hover:border-rose-500 transition-all text-center shadow-lg cursor-pointer"
+      >
+        <div class="flex items-center justify-center gap-2">
+          <span class="text-lg font-bold text-white">{{ node.title }}</span>
+          <span
+            class="text-[10px] px-2 py-0.5 rounded-full font-semibold uppercase"
+            [class]="
+              node.status === 'done'
+                ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                : 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
+            "
+          >
+            {{ node.status === 'done' ? 'Done' : 'Next' }}
+          </span>
+        </div>
+      </a>
+
+      <!-- Connector + Sub-topic Chips -->
+      <div class="w-0.5 h-4 bg-zinc-700"></div>
+      <div class="flex flex-wrap justify-center gap-2 px-4 py-3 rounded-xl border border-zinc-800 bg-zinc-950/60">
+        @for (child of node.children; track child.label) {
+          <span
+            [pTooltip]="child.tip"
+            tooltipPosition="top"
+            class="px-3 py-1.5 text-xs font-medium rounded-lg bg-rose-950/40 border border-rose-800/60 text-rose-200 hover:border-rose-500 transition-colors cursor-help"
+          >
+            {{ child.label }}
+          </span>
+        }
+      </div>
+
+      @if (!last) {
+        <div class="w-0.5 h-8 bg-zinc-700"></div>
+      }
+    </div>
+  }
+</div>

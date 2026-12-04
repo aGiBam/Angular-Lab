@@ -1,21 +1,30 @@
-<nav class="p-3 flex flex-col gap-2 bg-stone-500 ">
-  @for (group of menuGroups; track group.id) {
-  <button type="button" (click)="toggleSection(group.id)"
-    class="w-full hover:bg-red-800 transition-all duration-300 text-left p-2 font-bold rounded hover:bg-gray-100 cursor-pointer">
-    {{ group.label }}
-  </button>
+<div class="flex flex-col gap-6">
+  <div class="px-2 pb-4 border-b border-zinc-800">
+    <a routerLink="/" class="text-lg font-bold tracking-tight text-white hover:opacity-90 transition-opacity">
+      Angular <span class="text-rose-500">Core Lab</span>
+    </a>
+  </div>
 
-  @if (openSection() === group.id) {
-  <ul class="pl-4 flex flex-col gap-1">
-    @for (item of group.items; track item.route) {
-    <li>
-      <a [routerLink]="item.route" routerLinkActive="text-blue-600 font-semibold bg-gray-100"
-        class="block p-2 rounded hover:bg-gray-100">
-        {{ item.label }}
-      </a>
-    </li>
+  <nav class="flex flex-col gap-1.5">
+    @for (group of menuGroups; track group.id) {
+    <button type="button" (click)="toggleSection(group.id)"
+      class="w-full text-left px-3 py-2 text-sm font-semibold text-zinc-200 rounded-lg hover:bg-zinc-900 transition-colors cursor-pointer">
+      {{ group.label }}
+    </button>
+
+    @if (openSection() === group.id) {
+    <ul class="pl-3 flex flex-col gap-1">
+      @for (item of group.items; track item.route) {
+      <li>
+        <a [routerLink]="item.route"
+          routerLinkActive="bg-rose-500/15 text-rose-400 border-l-2 border-rose-500 font-semibold"
+          class="block px-3 py-2 rounded-r-lg text-sm text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100 transition-colors">
+          {{ item.label }}
+        </a>
+      </li>
+      }
+    </ul>
     }
-  </ul>
-  }
-  }
-</nav>
+    }
+  </nav>
+</div>

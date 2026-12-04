@@ -1,1 +1,60 @@
 /* You can add global styles to this file, and also import other style files */
+html,
+body {
+  margin: 0;
+  background-color: #09090b;
+  color: #f4f4f5;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lab-card {
+  position: relative;
+  animation: fadeSlideUp 0.3s ease-out both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.lab-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.35), transparent 60%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.lab-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(244, 63, 94, 0.15);
+}
+
+.lab-card:focus-visible {
+  outline: 2px solid #f43f5e;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .app-shell {
+    grid-template-columns: 1fr !important;
+    height: auto !important;
+  }
+
+  .app-shell > aside,
+  .app-shell > main {
+    grid-column: span 1 / span 1 !important;
+    height: auto !important;
+  }
+}

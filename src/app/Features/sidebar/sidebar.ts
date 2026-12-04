@@ -25,6 +25,16 @@ export class Sidebar {
       label: 'Components',
       items: [{ label: 'Components Demo', route: '/components' }],
     },
+    {
+      id: 'routing',
+      label: 'Routing',
+      items: [{ label: 'Routing Lab', route: '/routing' }],
+    },
+    {
+      id: 'notes',
+      label: 'Notes',
+      items: [{ label: 'Meeting Notes', route: '/meeting-notes' }],
+    },
   ];
 
   toggleSidebar() {
