@@ -12,7 +12,7 @@ import { LearningStatus } from './models/roadmap.model';
 export class Roadmap {
   readonly nodes = ROADMAP_NODES;
 
-  getStatus(topicId: string): LearningStatus {
-    return (localStorage.getItem(`angular_lab_status_${topicId}`) as LearningStatus) || 'not-started';
+  getStatus(topicId: string, fallback: LearningStatus = 'not-started'): LearningStatus {
+    return (localStorage.getItem(`angular_lab_status_${topicId}`) as LearningStatus) || fallback;
   }
 }

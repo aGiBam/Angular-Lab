@@ -5,5 +5,8 @@
       <ng-content />
     </div>
   </div>
-  <button pButton (click)="selected.emit(title())" label="Select" class="w-fit"></button>
+<button type="button" (click)="selected.emit(title())"
+  class="w-fit px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white text-sm font-medium rounded-lg cursor-pointer transition-colors">
+  Select
+</button>
 </div>

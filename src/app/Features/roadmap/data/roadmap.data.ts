@@ -17,6 +17,7 @@ export const ROADMAP_NODES: RoadmapNode[] = [
     title: 'Components',
     route: '/components',
     level: 'core',
+    defaultStatus: 'completed',
     tooltip: 'بناء واجهة التطبيق وتقسيمها إلى أجزاء مستقلة قابلة لإعادة الاستخدام، مع تحديد طرق التواصل وتركيب الـ Templates.',
     children: [
       { id: 'comm', label: 'Component Communication', tip: 'التواصل بين Parent وChild باستخدام input() وoutput() وmodel()' },
@@ -31,6 +32,7 @@ export const ROADMAP_NODES: RoadmapNode[] = [
     id: 'modules',
     title: 'Modules (Optional)',
     level: 'optional',
+    defaultStatus: 'completed',
     tooltip: 'NgModules الكلاسيكية وعلاقتها بالـ Standalone Architecture في المشاريع القائمة.',
     children: [
       { id: 'ngmodules', label: 'NgModules', tip: 'declarations, imports, exports, providers في المشاريع القديمة' },
@@ -41,6 +43,7 @@ export const ROADMAP_NODES: RoadmapNode[] = [
     title: 'Pipes',
     route: '/pipes',
     level: 'core',
+    defaultStatus: 'completed',
     tooltip: 'تحويل وتنسيق البيانات أثناء عرضها في الـ Template دون تغيير البيانات الأصلية.',
     children: [
       { id: 'builtin-pipes', label: 'Built-in Pipes', tip: 'DatePipe, CurrencyPipe, UpperCasePipe, AsyncPipe' },
@@ -53,6 +56,7 @@ export const ROADMAP_NODES: RoadmapNode[] = [
     title: 'Directives',
     route: '/directives',
     level: 'core',
+    defaultStatus: 'completed',
     tooltip: 'إضافة سلوك أو تغيير طريقة تعامل عناصر الـ DOM دون إنشاء Component جديد.',
     children: [
       { id: 'attr-dir', label: 'Attribute Directives', tip: 'تعديل خصائص العنصر باستخدام host metadata' },

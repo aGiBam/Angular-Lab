@@ -32,7 +32,8 @@ export class TopicDetail {
     source: this.topicId,
     computation: (id) => {
       const saved = localStorage.getItem(`${STATUS_KEY_PREFIX}${id}`);
-      return (saved as LearningStatus) || 'not-started';
+      const fallback = ROADMAP_NODES.find((n) => n.id === id)?.defaultStatus;
+      return (saved as LearningStatus) || fallback || 'not-started';
     },
   });
 

@@ -23,7 +23,7 @@
             {{ node.level }}
           </span>
           <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold uppercase bg-rose-500/15 text-rose-300 border border-rose-500/30">
-            {{ getStatus(node.id) }}
+            {{ getStatus(node.id, node.defaultStatus) }}
           </span>
         </div>
       </a>

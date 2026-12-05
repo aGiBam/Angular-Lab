@@ -17,9 +17,10 @@ export interface RoadmapNode {
   id: string;
   title: string;
   category?: string;
-  route?: string;
+   route?: string;
   labRoute?: string;
   level: DifficultyLevel;
+  defaultStatus?: LearningStatus;
   tooltip: string;
   children?: RoadmapSubtopic[];
   subtopics?: RoadmapSubtopic[];
