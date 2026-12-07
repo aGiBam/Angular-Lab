@@ -1,4 +1,5 @@
 import { Injectable, signal } from '@angular/core';
+import { Observable, delay, map, of, tap } from 'rxjs';
 import { User } from '../models/user.model';
 
 const MOCK_USERS: User[] = [
@@ -31,7 +32,14 @@ const MOCK_USERS: User[] = [
 @Injectable()
 export class UserService {
   private readonly _users = signal<User[]>(MOCK_USERS);
+  private readonly _isResolving = signal(false);
+  private readonly _simulateError = signal(false);
+  private readonly _lastResolverError = signal<string | null>(null);
+
   readonly users = this._users.asReadonly();
+  readonly isResolving = this._isResolving.asReadonly();
+  readonly simulateError = this._simulateError.asReadonly();
+  readonly lastResolverError = this._lastResolverError.asReadonly();
 
   getUsers(): User[] {
     return this._users();
@@ -39,6 +47,33 @@ export class UserService {
 
   getUserById(id: string): User | undefined {
     return this._users().find((user) => user.id === id);
+  }
+
+  fetchUserByIdAsync(id: string): Observable<User | undefined> {
+    this._isResolving.set(true);
+    this._lastResolverError.set(null);
+
+    return of(this.getUserById(id)).pipe(
+      delay(250),
+      map((user) => {
+        if (this._simulateError()) {
+          throw new Error(`Simulated API failure while resolving user #${id}.`);
+        }
+        return user;
+      }),
+      tap({
+        next: () => this._isResolving.set(false),
+        error: () => this._isResolving.set(false),
+      }),
+    );
+  }
+
+  setLastResolverError(message: string | null): void {
+    this._lastResolverError.set(message);
+  }
+
+  toggleSimulateError(): void {
+    this._simulateError.update((value) => !value);
   }
 
   updateUser(id: string, changes: Partial<Omit<User, 'id'>>): void {

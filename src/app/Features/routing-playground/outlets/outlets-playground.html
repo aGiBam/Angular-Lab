@@ -1,20 +1,23 @@
 <div class="flex flex-col gap-5">
-  <div class="flex flex-col gap-1">
-    <h2 class="text-base font-semibold text-white">RouterOutlet — Primary, Nested &amp; Named</h2>
-    <p class="text-xs text-zinc-400">
-      This parent layout stays visible while the nested primary outlet and the secondary
-      <code class="text-rose-400">inspector</code> outlet change independently.
-    </p>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-col gap-1">
+      <h2 class="text-base font-semibold text-white">RouterOutlet — Primary, Nested, Named &amp; Events</h2>
+      <p class="text-xs text-zinc-400">
+        <code>&lt;router-outlet&gt;</code> stays in the DOM as a placeholder; Angular renders activated components
+        as its sibling.
+      </p>
+    </div>
+    <code class="text-xs px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-emerald-400">
+      URL: {{ currentUrl() }}
+    </code>
   </div>
 
   <div class="grid gap-4 lg:grid-cols-2">
     <!-- Primary Nested Outlet Area -->
     <section class="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800 flex flex-col gap-4">
-      <div class="flex items-center justify-between gap-2">
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-          Primary Nested Outlet (&lt;router-outlet /&gt;)
-        </h3>
-      </div>
+      <h3 class="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+        Primary Nested Outlet (&lt;router-outlet /&gt;)
+      </h3>
 
       <div class="flex flex-wrap gap-2">
         <a
@@ -33,18 +36,18 @@
         </a>
       </div>
 
-      <router-outlet />
+      <router-outlet
+        (activate)="onOutletEvent('primary', 'activate', $event)"
+        (deactivate)="onOutletEvent('primary', 'deactivate', $event)"
+      />
     </section>
 
     <!-- Named Outlet Area -->
     <section class="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800 flex flex-col gap-4">
-      <div class="flex items-center justify-between gap-2">
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-rose-400">
-          Named Outlet (&lt;router-outlet name="inspector" /&gt;)
-        </h3>
-      </div>
+      <h3 class="text-xs font-semibold uppercase tracking-wider text-rose-400">
+        Named Outlet (&lt;router-outlet name="inspector" /&gt;)
+      </h3>
 
-      <!-- TODO: Experiment with adding another named outlet route or programmatic navigation to `{ outlets: { inspector: ['panel'] } }`. -->
       <div class="flex flex-wrap gap-2">
         <a
           [routerLink]="[{ outlets: { inspector: ['panel'] } }]"
@@ -60,7 +63,37 @@
         </a>
       </div>
 
-      <router-outlet name="inspector" />
+      <router-outlet
+        name="inspector"
+        (activate)="onOutletEvent('inspector', 'activate', $event)"
+        (deactivate)="onOutletEvent('inspector', 'deactivate', $event)"
+      />
     </section>
   </div>
+
+  <!-- RouterOutlet Events Log & attach/detach note -->
+  <section class="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800 flex flex-col gap-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+        RouterOutlet Events (<code>activate</code> / <code>deactivate</code>)
+      </h3>
+      <span class="text-[11px] text-zinc-400">
+        <code>attach</code> / <code>detach</code> only fire when a custom <code>RouteReuseStrategy</code> detaches
+        &amp; reattaches component trees.
+      </span>
+    </div>
+
+    <ul class="flex flex-col gap-1.5 text-xs font-mono">
+      @for (log of eventLogs(); track $index) {
+        <li class="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-300">
+          <span [class]="log.event === 'activate' ? 'text-emerald-400' : 'text-amber-400'">
+            ({{ log.event }})
+          </span>
+          outlet=<strong>{{ log.outlet }}</strong> &rarr; {{ log.componentName }}
+        </li>
+      } @empty {
+        <li class="text-zinc-500">Switch child routes or toggle the inspector outlet to observe events.</li>
+      }
+    </ul>
+  </section>
 </div>

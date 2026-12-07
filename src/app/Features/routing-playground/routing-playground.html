@@ -3,7 +3,8 @@
     <div class="flex flex-col gap-1">
       <h1 class="text-2xl font-bold text-white">Routing Lab</h1>
       <p class="text-sm text-zinc-400">
-        Practice Angular Router guards, resolvers, declarative/programmatic navigation, and outlets.
+        Complete reference implementation for Angular Router configuration, runtime config, guards, resolvers,
+        navigation, and outlets.
       </p>
     </div>
 
@@ -17,6 +18,13 @@
         Overview
       </a>
       <a
+        routerLink="config"
+        routerLinkActive="bg-rose-600 text-white border-rose-500"
+        class="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition-colors"
+      >
+        Router &amp; Runtime Config
+      </a>
+      <a
         routerLink="guards-resolvers"
         routerLinkActive="bg-rose-600 text-white border-rose-500"
         class="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition-colors"
@@ -28,7 +36,7 @@
         routerLinkActive="bg-rose-600 text-white border-rose-500"
         class="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition-colors"
       >
-        RouterLink &amp; RouterLinkActive
+        RouterLink &amp; Navigation
       </a>
       <a
         routerLink="outlets"

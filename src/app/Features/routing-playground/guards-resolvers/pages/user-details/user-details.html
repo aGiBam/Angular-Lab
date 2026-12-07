@@ -12,6 +12,21 @@
 
     <p class="text-sm text-zinc-300 leading-relaxed">{{ currentUser.bio }}</p>
 
+    <div class="grid gap-3 sm:grid-cols-2 text-xs pt-2 border-t border-zinc-800">
+      <div class="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
+        <span class="text-emerald-400 font-semibold">Via withComponentInputBinding():</span>
+        <div class="text-zinc-300 mt-1">
+          <code>user().name</code> = {{ currentUser.name }}
+        </div>
+      </div>
+      <div class="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
+        <span class="text-sky-400 font-semibold">Via ActivatedRoute.data:</span>
+        <div class="text-zinc-300 mt-1">
+          <code>data['user'].name</code> = {{ userFromRouteData()?.name }}
+        </div>
+      </div>
+    </div>
+
     <div class="flex items-center gap-3 pt-2 border-t border-zinc-800">
       <a
         routerLink="edit"

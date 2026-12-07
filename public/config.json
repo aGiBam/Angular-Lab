@@ -1,0 +1,11 @@
+{
+  "companyName": "Angular Core Lab",
+  "apiBaseUrl": "https://api.example.com",
+  "defaultLanguage": "en",
+  "theme": "default",
+  "features": {
+    "enableChat": true,
+    "enablePayments": false,
+    "enableNotifications": true
+  }
+}

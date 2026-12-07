@@ -1,6 +1,14 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import {
+  ActivatedRoute,
+  NavigationEnd,
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet,
+} from '@angular/router';
+import { filter, map, startWith } from 'rxjs';
 
 @Component({
   selector: 'app-navigation-playground',
@@ -12,18 +20,32 @@ export class NavigationPlaygroundComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
-  protected readonly currentQueryParams = toSignal(this.route.queryParams);
+  protected readonly currentUrl = toSignal(
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      map((event) => event.urlAfterRedirects),
+      startWith(this.router.url),
+    ),
+    { initialValue: this.router.url },
+  );
 
-  navigateToSection(sectionId: string, tab: string): void {
-    // TODO: Experiment with `relativeTo: this.route` and `queryParamsHandling: 'merge' | 'preserve'`.
+  navigateToSection(sectionId: string, tab: string, mergeQuery = false): void {
     void this.router.navigate(['section', sectionId], {
       relativeTo: this.route,
       queryParams: { tab, source: 'navigate' },
+      queryParamsHandling: mergeQuery ? 'merge' : '',
+      fragment: 'section-notes',
+    });
+  }
+
+  navigateWithReturnUrl(): void {
+    void this.router.navigate(['../guards-resolvers/login'], {
+      relativeTo: this.route,
+      queryParams: { returnUrl: this.router.url },
     });
   }
 
   navigateByRawUrl(url: string): void {
-    // TODO: Compare `navigateByUrl` (always takes an absolute URL string) with `router.navigate(...)`.
     void this.router.navigateByUrl(url);
   }
 }

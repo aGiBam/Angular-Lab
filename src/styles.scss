@@ -76,15 +76,9 @@ body {
   }
 }
 
-.p-tooltip .p-tooltip-text {
-  background-color: #18181b;
-  color: #f4f4f5;
-  border: 1px solid #3f3f46;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.5rem;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  max-width: 22rem;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-  white-space: pre-line;
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 180ms;
+  }
 }

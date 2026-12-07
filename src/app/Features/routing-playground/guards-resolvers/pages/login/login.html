@@ -1,22 +1,31 @@
-<div class="p-5 rounded-xl bg-zinc-900 border border-zinc-800 flex flex-col gap-4 max-w-md">
+<div class="p-5 rounded-xl bg-zinc-900 border border-zinc-800 flex flex-col gap-4 max-w-lg">
   <div class="flex flex-col gap-1">
     <h3 class="text-base font-bold text-white">Mock Login</h3>
     <p class="text-xs text-zinc-400">
       Current status:
       <strong [class]="authService.isAuthenticated() ? 'text-emerald-400' : 'text-rose-400'">
-        {{ authService.isAuthenticated() ? 'Logged In' : 'Logged Out' }}
+        {{ authService.isAuthenticated() ? 'Authenticated' : 'Guest (Logged Out)' }}
       </strong>
     </p>
+    @if (rawReturnUrl()) {
+      <p class="text-xs text-zinc-400">
+        Requested <code class="text-rose-400">returnUrl</code>:
+        <code class="text-zinc-200">{{ rawReturnUrl() }}</code>
+        @if (rawReturnUrl() !== safeReturnUrl()) {
+          <span class="text-amber-400"> (Rejected external/unsafe URL; using safe default)</span>
+        }
+      </p>
+    }
   </div>
 
-  <div class="flex items-center gap-3">
+  <div class="flex flex-wrap items-center gap-3">
     @if (!authService.isAuthenticated()) {
       <button
         type="button"
         (click)="handleLogin()"
         class="px-4 py-2 text-xs font-medium rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition-colors cursor-pointer"
       >
-        Login
+        Login &amp; Continue
       </button>
     } @else {
       <button

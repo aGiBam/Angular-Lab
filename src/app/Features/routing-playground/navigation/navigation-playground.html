@@ -1,22 +1,25 @@
 <div class="flex flex-col gap-5">
-  <div class="flex flex-col gap-1">
-    <h2 class="text-base font-semibold text-white">RouterLink &amp; RouterLinkActive</h2>
-    <p class="text-xs text-zinc-400">
-      Experiment with declarative <code class="text-rose-400">RouterLink</code>,
-      <code class="text-rose-400">RouterLinkActive</code>, exact matching, and programmatic
-      <code class="text-rose-400">Router</code> methods.
-    </p>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-col gap-1">
+      <h2 class="text-base font-semibold text-white">RouterLink, RouterLinkActive &amp; Programmatic Navigation</h2>
+      <p class="text-xs text-zinc-400">
+        Demonstrating declarative links, active-state matching, <code>Router.navigate()</code>, and
+        <code>Router.navigateByUrl()</code>.
+      </p>
+    </div>
+    <code class="text-xs px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-emerald-400">
+      URL: {{ currentUrl() }}
+    </code>
   </div>
 
-  <!-- 1. RouterLinkActive & Exact Matching -->
+  <!-- 1. RouterLinkActive: Exact vs Subset & ariaCurrentWhenActive -->
   <section class="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800 flex flex-col gap-3">
     <h3 class="text-sm font-semibold text-zinc-200">
-      1. Declarative Links, Exact vs Non-Exact Matching
+      1. RouterLinkActive (Exact vs Subset Matching &amp; <code>ariaCurrentWhenActive</code>)
     </h3>
-    <p class="text-xs text-zinc-400">
-      Notice how the root link uses <code class="text-emerald-400">[routerLinkActiveOptions]="&#123; exact: true &#125;"</code>
-      while the non-exact link stays active on child routes.
-      <!-- TODO: Try removing routerLinkActiveOptions="{ exact: true }" from the first link to observe parent-route matching. -->
+    <p class="text-xs text-zinc-400 leading-relaxed">
+      <code>RouterLinkActive</code> reflects the current Router state via <code>ContentChildren</code> (it only
+      tracks <code>RouterLink</code> directives inside its own element subtree and does not initiate navigation).
     </p>
 
     <div class="flex flex-wrap gap-2">
@@ -24,6 +27,7 @@
         routerLink="/routing-lab/navigation"
         routerLinkActive="bg-rose-600 text-white border-rose-500"
         [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
         class="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition-colors"
       >
         Navigation Home (Exact)
@@ -34,33 +38,43 @@
         routerLinkActive="bg-amber-600 text-white border-amber-500"
         class="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition-colors"
       >
-        Navigation Home (Non-Exact)
+        Navigation Home (Subset / Non-Exact)
       </a>
     </div>
   </section>
 
-  <!-- 2. Absolute, Relative, Dynamic Params & Query Params -->
+  <!-- 2. Declarative RouterLink: Absolute, Relative, Matrix, Query, Fragment -->
   <section class="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800 flex flex-col gap-3">
     <h3 class="text-sm font-semibold text-zinc-200">
-      2. Absolute, Relative, Dynamic Params &amp; Query Params
+      2. Declarative RouterLink (Absolute, Relative, Matrix Params, Query Params &amp; Fragments)
     </h3>
-    <!-- TODO: Add another dynamic section link or test `queryParamsHandling="merge"` on these links. -->
     <div class="flex flex-wrap gap-2">
       <a
         routerLink="/routing-lab/navigation/section/alpha"
         routerLinkActive="bg-rose-600 text-white border-rose-500"
+        ariaCurrentWhenActive="page"
         class="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition-colors"
       >
         Absolute: /section/alpha
       </a>
 
       <a
-        [routerLink]="['section', 'beta']"
+        [routerLink]="['section', 'beta', { filter: 'active' }]"
         [queryParams]="{ tab: 'logs', sort: 'desc' }"
+        fragment="details"
         routerLinkActive="bg-rose-600 text-white border-rose-500"
         class="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition-colors"
       >
-        Relative + Query: section/beta?tab=logs
+        Relative + Matrix + Query + Fragment
+      </a>
+
+      <a
+        [routerLink]="['section', 'gamma']"
+        queryParamsHandling="preserve"
+        routerLinkActive="bg-rose-600 text-white border-rose-500"
+        class="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition-colors"
+      >
+        Preserve Existing Query Params
       </a>
 
       <a
@@ -75,23 +89,31 @@
   <!-- 3. Programmatic Navigation -->
   <section class="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800 flex flex-col gap-3">
     <h3 class="text-sm font-semibold text-zinc-200">
-      3. Programmatic Navigation (navigate vs navigateByUrl)
+      3. Programmatic Navigation: <code>Router.navigate()</code> vs <code>Router.navigateByUrl()</code>
     </h3>
     <div class="flex flex-wrap gap-2">
       <button
         type="button"
-        (click)="navigateToSection('gamma', 'metrics')"
+        (click)="navigateToSection('gamma', 'metrics', false)"
         class="px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 transition-colors cursor-pointer"
       >
-        router.navigate(['section', 'gamma'])
+        navigate(['section', 'gamma'], relativeTo)
       </button>
 
       <button
         type="button"
-        (click)="navigateByRawUrl('/routing-lab/navigation/section/delta?tab=raw-url')"
+        (click)="navigateWithReturnUrl()"
         class="px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 transition-colors cursor-pointer"
       >
-        router.navigateByUrl('/routing-lab/navigation/section/delta?tab=raw-url')
+        navigate to Login with returnUrl
+      </button>
+
+      <button
+        type="button"
+        (click)="navigateByRawUrl('/routing-lab/navigation/section/delta?tab=raw-url#raw-frag')"
+        class="px-3 py-1.5 text-xs font-medium rounded-lg bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/30 transition-colors cursor-pointer"
+      >
+        navigateByUrl('/routing-lab/navigation/section/delta?tab=raw-url#raw-frag')
       </button>
     </div>
   </section>

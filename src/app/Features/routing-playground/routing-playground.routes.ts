@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
+import { adminChildGuard } from './guards-resolvers/guards/admin-child.guard';
 import { authGuard } from './guards-resolvers/guards/auth.guard';
+import { experimentalUiMatchGuard } from './guards-resolvers/guards/feature-flag.guard';
 import { unsavedChangesGuard } from './guards-resolvers/guards/unsaved-changes.guard';
 import { userResolver } from './guards-resolvers/resolvers/user.resolver';
 import { AuthService } from './guards-resolvers/services/auth.service';
@@ -16,6 +18,30 @@ export const ROUTING_PLAYGROUND_ROUTES: Routes = [
         path: '',
         loadComponent: () =>
           import('./overview/routing-overview').then((m) => m.RoutingOverviewComponent),
+      },
+      {
+        path: 'config',
+        loadComponent: () =>
+          import('./router-config/router-config-playground').then(
+            (m) => m.RouterConfigPlaygroundComponent,
+          ),
+        children: [
+          {
+            path: 'binding/:itemId',
+            data: {
+              staticNote: 'Static value from route.data',
+              sharedKey: 'from-static-data',
+            },
+            resolve: {
+              resolvedStamp: () => `Resolved at ${new Date().toLocaleTimeString()}`,
+              sharedKey: () => 'from-resolver-wins',
+            },
+            loadComponent: () =>
+              import('./router-config/input-binding-demo').then(
+                (m) => m.InputBindingDemoComponent,
+              ),
+          },
+        ],
       },
       {
         path: 'guards-resolvers',
@@ -49,6 +75,46 @@ export const ROUTING_PLAYGROUND_ROUTES: Routes = [
             loadComponent: () =>
               import('./guards-resolvers/pages/edit-user/edit-user').then(
                 (m) => m.EditUserComponent,
+              ),
+          },
+          {
+            path: 'admin',
+            canActivateChild: [adminChildGuard],
+            loadComponent: () =>
+              import('./guards-resolvers/pages/admin/admin-layout').then(
+                (m) => m.AdminLayoutComponent,
+              ),
+            children: [
+              { path: '', redirectTo: 'audit', pathMatch: 'full' },
+              {
+                path: 'audit',
+                loadComponent: () =>
+                  import('./guards-resolvers/pages/admin/admin-audit').then(
+                    (m) => m.AdminAuditComponent,
+                  ),
+              },
+              {
+                path: 'permissions',
+                loadComponent: () =>
+                  import('./guards-resolvers/pages/admin/admin-permissions').then(
+                    (m) => m.AdminPermissionsComponent,
+                  ),
+              },
+            ],
+          },
+          {
+            path: 'experiments',
+            canMatch: [experimentalUiMatchGuard],
+            loadComponent: () =>
+              import('./guards-resolvers/pages/experiments/experiments-v2').then(
+                (m) => m.ExperimentsV2Component,
+              ),
+          },
+          {
+            path: 'experiments',
+            loadComponent: () =>
+              import('./guards-resolvers/pages/experiments/experiments-legacy').then(
+                (m) => m.ExperimentsLegacyComponent,
               ),
           },
           {

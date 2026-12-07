@@ -1,21 +1,32 @@
-<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-5">
   <div class="flex flex-col gap-1">
-    <h2 class="text-base font-semibold text-white">Welcome to the Routing Lab</h2>
+    <h2 class="text-base font-semibold text-white">Routing Lab Reference Overview</h2>
     <p class="text-xs text-zinc-400 leading-relaxed">
-      This isolated playground is structured into three focused sections so you can practice Angular Router concepts
-      hands-on.
+      Explore each section below to see how Angular Router configuration, runtime initialization, guards, resolvers,
+      navigation APIs, and outlets work together.
     </p>
   </div>
 
-  <div class="grid gap-3 md:grid-cols-3">
+  <div class="grid gap-3 sm:grid-cols-2">
+    <a
+      routerLink="config"
+      class="lab-card p-4 rounded-xl bg-zinc-900 border border-zinc-800 flex flex-col gap-2"
+    >
+      <span class="text-sm font-semibold text-white">1. Router &amp; Runtime Config</span>
+      <p class="text-xs text-zinc-400 leading-relaxed">
+        <code>provideRouter()</code>, <code>withComponentInputBinding()</code>, <code>withViewTransitions()</code>,
+        and <code>provideAppInitializer()</code> loading <code>public/config.json</code>.
+      </p>
+    </a>
+
     <a
       routerLink="guards-resolvers"
       class="lab-card p-4 rounded-xl bg-zinc-900 border border-zinc-800 flex flex-col gap-2"
     >
-      <span class="text-sm font-semibold text-white">1. Guards &amp; Resolvers</span>
+      <span class="text-sm font-semibold text-white">2. Guards &amp; Resolvers</span>
       <p class="text-xs text-zinc-400 leading-relaxed">
-        Implement <code class="text-rose-400">CanActivateFn</code>, <code class="text-rose-400">CanDeactivateFn</code>,
-        and <code class="text-rose-400">ResolveFn</code> in a Users Management scenario.
+        <code>CanActivateFn</code>, <code>CanActivateChildFn</code>, <code>CanDeactivateFn</code>,
+        <code>CanMatchFn</code>, and <code>ResolveFn</code> in a complete Users Management workflow.
       </p>
     </a>
 
@@ -23,9 +34,10 @@
       routerLink="navigation"
       class="lab-card p-4 rounded-xl bg-zinc-900 border border-zinc-800 flex flex-col gap-2"
     >
-      <span class="text-sm font-semibold text-white">2. RouterLink &amp; Active</span>
+      <span class="text-sm font-semibold text-white">3. RouterLink &amp; Navigation</span>
       <p class="text-xs text-zinc-400 leading-relaxed">
-        Test absolute/relative links, params, query params, exact matching, and programmatic navigation.
+        Absolute/relative links, matrix &amp; query params, fragments, <code>RouterLinkActive</code>,
+        <code>navigate()</code>, and <code>navigateByUrl()</code>.
       </p>
     </a>
 
@@ -33,11 +45,20 @@
       routerLink="outlets"
       class="lab-card p-4 rounded-xl bg-zinc-900 border border-zinc-800 flex flex-col gap-2"
     >
-      <span class="text-sm font-semibold text-white">3. RouterOutlet</span>
+      <span class="text-sm font-semibold text-white">4. RouterOutlet</span>
       <p class="text-xs text-zinc-400 leading-relaxed">
-        Explore primary outlets, nested parent/child layouts, and a named <code class="text-rose-400">inspector</code>
-        outlet.
+        Primary outlet, nested parent-child layouts, named <code>inspector</code> outlet, and outlet lifecycle events.
       </p>
     </a>
+  </div>
+
+  <div class="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800 flex flex-col gap-2">
+    <h3 class="text-xs font-semibold uppercase tracking-wider text-rose-400">
+      End-to-End Navigation Execution Order
+    </h3>
+    <p class="text-xs text-zinc-300 font-mono leading-relaxed">
+      RouterLink / navigate &rarr; Route Matching &rarr; CanMatch &rarr; CanActivate / CanActivateChild &rarr;
+      Resolvers &rarr; Component Activation &rarr; RouterOutlet Render
+    </p>
   </div>
 </div>
