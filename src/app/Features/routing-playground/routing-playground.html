@@ -1,0 +1,46 @@
+<div class="flex flex-col gap-6 max-w-5xl">
+  <header class="border border-zinc-800 rounded-xl p-6 bg-zinc-950 flex flex-col gap-4">
+    <div class="flex flex-col gap-1">
+      <h1 class="text-2xl font-bold text-white">Routing Lab</h1>
+      <p class="text-sm text-zinc-400">
+        Practice Angular Router guards, resolvers, declarative/programmatic navigation, and outlets.
+      </p>
+    </div>
+
+    <nav class="flex flex-wrap gap-2" aria-label="Routing Lab sections">
+      <a
+        routerLink="/routing-lab"
+        routerLinkActive="bg-rose-600 text-white border-rose-500"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition-colors"
+      >
+        Overview
+      </a>
+      <a
+        routerLink="guards-resolvers"
+        routerLinkActive="bg-rose-600 text-white border-rose-500"
+        class="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition-colors"
+      >
+        Guards &amp; Resolvers
+      </a>
+      <a
+        routerLink="navigation"
+        routerLinkActive="bg-rose-600 text-white border-rose-500"
+        class="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition-colors"
+      >
+        RouterLink &amp; RouterLinkActive
+      </a>
+      <a
+        routerLink="outlets"
+        routerLinkActive="bg-rose-600 text-white border-rose-500"
+        class="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition-colors"
+      >
+        RouterOutlet
+      </a>
+    </nav>
+  </header>
+
+  <section class="border border-zinc-800 rounded-xl p-6 bg-zinc-950">
+    <router-outlet />
+  </section>
+</div>

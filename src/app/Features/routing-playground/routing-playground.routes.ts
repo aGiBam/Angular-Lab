@@ -1,0 +1,103 @@
+import { Routes } from '@angular/router';
+import { authGuard } from './guards-resolvers/guards/auth.guard';
+import { unsavedChangesGuard } from './guards-resolvers/guards/unsaved-changes.guard';
+import { userResolver } from './guards-resolvers/resolvers/user.resolver';
+import { AuthService } from './guards-resolvers/services/auth.service';
+import { UserService } from './guards-resolvers/services/user.service';
+
+export const ROUTING_PLAYGROUND_ROUTES: Routes = [
+  {
+    path: '',
+    providers: [AuthService, UserService],
+    loadComponent: () =>
+      import('./routing-playground').then((m) => m.RoutingPlaygroundComponent),
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('./overview/routing-overview').then((m) => m.RoutingOverviewComponent),
+      },
+      {
+        path: 'guards-resolvers',
+        loadComponent: () =>
+          import('./guards-resolvers/guards-resolvers-shell').then(
+            (m) => m.GuardsResolversShell,
+          ),
+        children: [
+          { path: '', redirectTo: 'users', pathMatch: 'full' },
+          {
+            path: 'users',
+            loadComponent: () =>
+              import('./guards-resolvers/pages/users-list/users-list').then(
+                (m) => m.UsersListComponent,
+              ),
+          },
+          {
+            path: 'users/:id',
+            canActivate: [authGuard],
+            resolve: { user: userResolver },
+            loadComponent: () =>
+              import('./guards-resolvers/pages/user-details/user-details').then(
+                (m) => m.UserDetailsComponent,
+              ),
+          },
+          {
+            path: 'users/:id/edit',
+            canActivate: [authGuard],
+            canDeactivate: [unsavedChangesGuard],
+            resolve: { user: userResolver },
+            loadComponent: () =>
+              import('./guards-resolvers/pages/edit-user/edit-user').then(
+                (m) => m.EditUserComponent,
+              ),
+          },
+          {
+            path: 'login',
+            loadComponent: () =>
+              import('./guards-resolvers/pages/login/login').then((m) => m.LoginComponent),
+          },
+        ],
+      },
+      {
+        path: 'navigation',
+        loadComponent: () =>
+          import('./navigation/navigation-playground').then(
+            (m) => m.NavigationPlaygroundComponent,
+          ),
+        children: [
+          {
+            path: 'section/:sectionId',
+            loadComponent: () =>
+              import('./navigation/navigation-target').then((m) => m.NavigationTargetComponent),
+          },
+        ],
+      },
+      {
+        path: 'outlets',
+        loadComponent: () =>
+          import('./outlets/outlets-playground').then((m) => m.OutletsPlaygroundComponent),
+        children: [
+          { path: '', redirectTo: 'feed', pathMatch: 'full' },
+          {
+            path: 'feed',
+            data: { label: 'Feed View (Primary Nested Route)' },
+            loadComponent: () =>
+              import('./outlets/outlet-child').then((m) => m.OutletChildComponent),
+          },
+          {
+            path: 'settings',
+            data: { label: 'Settings View (Primary Nested Route)' },
+            loadComponent: () =>
+              import('./outlets/outlet-child').then((m) => m.OutletChildComponent),
+          },
+          {
+            path: 'panel',
+            outlet: 'inspector',
+            loadComponent: () =>
+              import('./outlets/inspector-panel').then((m) => m.InspectorPanelComponent),
+          },
+        ],
+      },
+    ],
+  },
+];

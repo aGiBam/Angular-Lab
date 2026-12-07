@@ -1,0 +1,73 @@
+<div class="p-5 rounded-xl bg-zinc-900 border border-zinc-800 flex flex-col gap-4">
+  @if (resolvedUser(); as user) {
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="text-base font-bold text-white">Edit User: {{ user.name }}</h3>
+      <span
+        class="text-xs px-2.5 py-0.5 rounded-full border"
+        [class]="
+          isDirty()
+            ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+            : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+        "
+      >
+        {{ isDirty() ? 'Unsaved Changes' : 'Saved' }}
+      </span>
+    </div>
+
+    <form (submit)="$event.preventDefault(); save()" class="flex flex-col gap-3 max-w-md">
+      <label class="flex flex-col gap-1 text-xs text-zinc-300">
+        Name
+        <input
+          type="text"
+          [value]="name()"
+          (input)="name.set($any($event.target).value)"
+          class="bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-rose-500"
+        />
+      </label>
+
+      <label class="flex flex-col gap-1 text-xs text-zinc-300">
+        Email
+        <input
+          type="email"
+          [value]="email()"
+          (input)="email.set($any($event.target).value)"
+          class="bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-rose-500"
+        />
+      </label>
+
+      <label class="flex flex-col gap-1 text-xs text-zinc-300">
+        Department
+        <input
+          type="text"
+          [value]="department()"
+          (input)="department.set($any($event.target).value)"
+          class="bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-rose-500"
+        />
+      </label>
+
+      <div class="flex items-center gap-3 pt-2">
+        <button
+          type="submit"
+          [disabled]="!isDirty()"
+          class="px-4 py-2 text-xs font-medium rounded-lg bg-rose-600 hover:bg-rose-500 disabled:opacity-40 text-white transition-colors cursor-pointer disabled:cursor-not-allowed"
+        >
+          Save Changes
+        </button>
+        <a
+          routerLink="../"
+          class="px-4 py-2 text-xs font-medium rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition-colors"
+        >
+          Cancel / Leave
+        </a>
+      </div>
+    </form>
+  } @else {
+    <p class="text-sm text-amber-400">User not found.</p>
+    <a
+      routerLink="../../"
+      class="self-start px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition-colors"
+    >
+      Back to Users
+    </a>
+  }
+</div>

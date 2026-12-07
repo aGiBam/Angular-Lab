@@ -1,0 +1,46 @@
+<div class="flex flex-col gap-5">
+  <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-zinc-900/70 border border-zinc-800">
+    <div class="flex flex-col gap-1">
+      <h2 class="text-base font-semibold text-white">Guards &amp; Resolvers — Users Management</h2>
+      <p class="text-xs text-zinc-400">
+        Toggle auth state here, then test protected routes (<code class="text-rose-400">users/:id</code>,
+        <code class="text-rose-400">users/:id/edit</code>) and implement the TODOs in the guard &amp; resolver files.
+      </p>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <span class="text-xs text-zinc-300">
+        Auth:
+        <strong [class]="authService.isAuthenticated() ? 'text-emerald-400' : 'text-rose-400'">
+          {{ authService.isAuthenticated() ? 'Authenticated' : 'Guest' }}
+        </strong>
+      </span>
+      <button
+        type="button"
+        (click)="authService.toggleAuth()"
+        class="px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 transition-colors cursor-pointer"
+      >
+        Toggle Auth
+      </button>
+    </div>
+  </div>
+
+  <nav class="flex flex-wrap gap-2" aria-label="Users Management navigation">
+    <a
+      routerLink="users"
+      routerLinkActive="bg-rose-600 text-white border-rose-500"
+      class="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition-colors"
+    >
+      Users List
+    </a>
+    <a
+      routerLink="login"
+      routerLinkActive="bg-rose-600 text-white border-rose-500"
+      class="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition-colors"
+    >
+      Login Page
+    </a>
+  </nav>
+
+  <router-outlet />
+</div>

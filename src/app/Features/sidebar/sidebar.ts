@@ -28,7 +28,10 @@ export class Sidebar {
     {
       id: 'routing',
       label: 'Routing',
-      items: [{ label: 'Routing Lab', route: '/routing' }],
+      items: [
+        { label: 'Routing Lab', route: '/routing' },
+        { label: 'Routing Playground', route: '/routing-lab' },
+      ],
     },
     {
       id: 'notes',

@@ -37,6 +37,13 @@ export const routes: Routes = [
     ],
   },
   {
+    path: 'routing-lab',
+    loadChildren: () =>
+      import('./Features/routing-playground/routing-playground.routes').then(
+        (m) => m.ROUTING_PLAYGROUND_ROUTES,
+      ),
+  },
+  {
     path: 'meeting-notes',
     loadComponent: () =>
       import('./Features/meeting-notes/meeting-notes').then((c) => c.MeetingNotes),

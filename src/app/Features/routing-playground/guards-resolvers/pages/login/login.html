@@ -1,0 +1,38 @@
+<div class="p-5 rounded-xl bg-zinc-900 border border-zinc-800 flex flex-col gap-4 max-w-md">
+  <div class="flex flex-col gap-1">
+    <h3 class="text-base font-bold text-white">Mock Login</h3>
+    <p class="text-xs text-zinc-400">
+      Current status:
+      <strong [class]="authService.isAuthenticated() ? 'text-emerald-400' : 'text-rose-400'">
+        {{ authService.isAuthenticated() ? 'Logged In' : 'Logged Out' }}
+      </strong>
+    </p>
+  </div>
+
+  <div class="flex items-center gap-3">
+    @if (!authService.isAuthenticated()) {
+      <button
+        type="button"
+        (click)="handleLogin()"
+        class="px-4 py-2 text-xs font-medium rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition-colors cursor-pointer"
+      >
+        Login
+      </button>
+    } @else {
+      <button
+        type="button"
+        (click)="handleLogout()"
+        class="px-4 py-2 text-xs font-medium rounded-lg bg-rose-600 hover:bg-rose-500 text-white transition-colors cursor-pointer"
+      >
+        Logout
+      </button>
+    }
+
+    <a
+      routerLink="../users"
+      class="px-4 py-2 text-xs font-medium rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition-colors"
+    >
+      Go to Users
+    </a>
+  </div>
+</div>

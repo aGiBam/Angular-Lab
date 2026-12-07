@@ -1,0 +1,66 @@
+<div class="flex flex-col gap-5">
+  <div class="flex flex-col gap-1">
+    <h2 class="text-base font-semibold text-white">RouterOutlet — Primary, Nested &amp; Named</h2>
+    <p class="text-xs text-zinc-400">
+      This parent layout stays visible while the nested primary outlet and the secondary
+      <code class="text-rose-400">inspector</code> outlet change independently.
+    </p>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <!-- Primary Nested Outlet Area -->
+    <section class="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800 flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+          Primary Nested Outlet (&lt;router-outlet /&gt;)
+        </h3>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <a
+          routerLink="feed"
+          routerLinkActive="bg-emerald-600 text-white border-emerald-500"
+          class="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition-colors"
+        >
+          Feed Child Route
+        </a>
+        <a
+          routerLink="settings"
+          routerLinkActive="bg-emerald-600 text-white border-emerald-500"
+          class="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition-colors"
+        >
+          Settings Child Route
+        </a>
+      </div>
+
+      <router-outlet />
+    </section>
+
+    <!-- Named Outlet Area -->
+    <section class="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800 flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-rose-400">
+          Named Outlet (&lt;router-outlet name="inspector" /&gt;)
+        </h3>
+      </div>
+
+      <!-- TODO: Experiment with adding another named outlet route or programmatic navigation to `{ outlets: { inspector: ['panel'] } }`. -->
+      <div class="flex flex-wrap gap-2">
+        <a
+          [routerLink]="[{ outlets: { inspector: ['panel'] } }]"
+          class="px-3 py-1.5 text-xs font-medium rounded-lg bg-rose-600 hover:bg-rose-500 text-white transition-colors"
+        >
+          Open Inspector
+        </a>
+        <a
+          [routerLink]="[{ outlets: { inspector: null } }]"
+          class="px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition-colors"
+        >
+          Close Inspector
+        </a>
+      </div>
+
+      <router-outlet name="inspector" />
+    </section>
+  </div>
+</div>
